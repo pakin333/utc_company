@@ -1,5 +1,21 @@
 ---
-
+	import '../styles/global.css';
+	import Card from '../components/CardName.astro';
+import { Image } from 'astro:assets';
+	const cards = [
+		{
+			imageSrc: '../src/img/image-1.jpg',
+			title: 'Streamlining your design process today.'
+		},
+		{
+			imageSrc: '../src/img/image-2.jpg',
+			title: 'Streamlining your design process today.'
+		},
+		{
+			imageSrc: '../src/img/image-3.jpg',
+			title: 'Streamlining your design process today.'
+		}
+	]
 ---
 
 <html lang="en">
@@ -11,6 +27,13 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1 class="text-3xl font-bold">Astro</h1>
 	</body>
+	
+	<div class="flex gap-6 flex-wrap justify-center">
+		{cards.map((card) => (
+			<Card imgaeSrc={card.imageSrc} title={card.title} />
+		))}
+	</div>
+
 </html>
